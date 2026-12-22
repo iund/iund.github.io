@@ -32,6 +32,7 @@ jobs:
           name: mockups
           path: ${{ runner.temp }}/mockups
           if-no-files-found: ignore
+          retention-days: 1
       - uses: actions/jekyll-build-pages@v1
       - uses: actions/setup-node@v4
         with:
@@ -59,6 +60,8 @@ jobs:
           until curl -s -o /dev/null http://localhost:8000; do sleep 1; done
           node --test --test-reporter=spec tests/*.test.mjs
       - uses: actions/upload-pages-artifact@v3
+        with:
+          retention-days: 1
 
   deploy:
     if: github.event_name != 'pull_request'
